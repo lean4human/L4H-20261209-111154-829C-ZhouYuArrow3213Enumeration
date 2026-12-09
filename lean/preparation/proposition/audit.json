@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At sizes zero and one the reference lists are [] and [1]. Each yields one permutation and neither can contain three increasing values.",
+      "clause": "permutations-and-count",
+      "conclusion": "The finite set cardinality is the number of permutations avoiding the specified arrow pattern at size n.",
+      "definitions": "List.range' 1 n lists the values 1 through n. Its list permutations are exactly the distinct one-line words on [n]. Set.ncard counts each qualifying word once.",
+      "dependencies": "The paper introduces Sₙ and [n] on p. 1 and defines containment on p. 3. The target uses Mathlib list permutations and finite-set cardinality.",
+      "hypotheses": "The counted list must be a permutation of [n] and must have no witness to Contains [3, 2] [(1, 3)] 3.",
+      "nonvacuity": "The increasing word contributes an avoider for every n. Each of its entries forms a singleton inverse Foata cycle.",
+      "quantifiers": "The function count has domain ℕ, so the series can use the avoidance count at every size n ≥ 0.",
+      "scope_and_credit": "Zhou and Yu pose this avoidance-class enumeration in the abstract and §7. Adjoining size zero supplies the constant term of the ordinary generating function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is a left-to-right maximum in every nonempty word. In a singleton block the final entry returns to itself. The empty word has no selected value.",
+      "clause": "inverse-foata",
+      "conclusion": "The value returned by hat is the successor in the cycle specified by the inverse Foata transformation.",
+      "definitions": "For the unique index of a selected value, hat takes the next entry when it remains in the block. At the end of a block it takes the entry at the greatest left-to-right maximum index at or before the current index.",
+      "dependencies": "Section 1 describes standard cycle form on p. 1 and recovers it by inserting parentheses on p. 2. The Lean cut uses List.idxOf, List.getD and Nat.findGreatest.",
+      "hypotheses": "The word is a permutation and every arrow endpoint is selected from it. Thus idxOf finds the unique position of the value and every retrieved index is in bounds.",
+      "nonvacuity": "In the paper’s word 2537164, the block 7164 gives the within-block edge 7 → 1 and the closing edge 4 → 7.",
+      "quantifiers": "At each valid word position, IsLtrMax compares the entry with every earlier entry. The map hat is evaluated at selected values belonging to the word.",
+      "scope_and_credit": "The cyclic successor implements the paper’s inverse Foata convention on all words used by this problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no possible triples at sizes zero, one or two. The sublist condition imposes relative order on x₃ and x₂ and permits intervening entries.",
+      "clause": "arrow-containment",
+      "conclusion": "The negation in count includes exactly words for which there is no triple satisfying both requirements of §1.",
+      "definitions": "Mapping [3, 2] across the rank assignment gives the two-value subsequence [x₃, x₂]. The sole pair (1, 3) requires the cycle edge from x₁ to x₃.",
+      "dependencies": "The two simultaneous containment conditions are on p. 3. Lean uses List.Sublist for the order condition and hat for the arrow condition.",
+      "hypotheses": "Both adjacent rank inequalities and all three membership tests must hold. The same rank assignment must witness the subsequence and the prescribed cycle arrow.",
+      "nonvacuity": "The word 321 contains the pattern with values 1, 2, 3 because its cycle is (3 2 1). The increasing word 123 avoids it.",
+      "quantifiers": "Containment is existential over a choice of three ranked values. The increasing and membership tests at k = 3 use just ranks one, two and three.",
+      "scope_and_credit": "This clause specializes the authors’ general definition to the size-three arrow pattern named in their abstract and §7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The only words are [] and [1] at the two initial sizes. A three-element strictly increasing selection is impossible in each word, so both words are counted.",
+      "clause": "series-and-initial-coefficients",
+      "conclusion": "F(0) = 1 and [x]F = 1 follow from the frozen definitions. They are intrinsic coefficients of the series, while the target makes them explicit hypotheses on a competing series.",
+      "definitions": "The series uses coefficients (count n : ℤ), so each integer coefficient is the ordinary unweighted avoidance count at its index.",
+      "dependencies": "The calculation uses the two predicates in count and coefficient evaluation for Mathlib PowerSeries.mk. The pinned upstream result verifies both initial coefficients before concluding uniqueness.",
+      "hypotheses": "The words counted at sizes zero and one satisfy the same permutation and avoidance predicates used at all sizes.",
+      "nonvacuity": "The two explicit words witness the two singleton avoidance sets. Consequently the series belongs to the prescribed initial-coefficient class.",
+      "quantifiers": "PowerSeries.mk sets every coefficient at a natural degree using the count at that degree, including degrees zero and one.",
+      "scope_and_credit": "The empty-word convention and normalization are part of the TrureTuring generating-function answer to the paper’s enumeration question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is 1 − 2·1 + 1² = 0. The assertion also includes every positive degree in the same equality.",
+      "clause": "cubic-equation",
+      "conclusion": "The formal power series obtained by substituting F into the displayed polynomial is zero in every coefficient.",
+      "definitions": "PowerSeries.X denotes x over ℤ. The four terms have multipliers 1, 3x − 2, (1 − x)(1 − 2x), and x³ for the powers F⁰ through F³.",
+      "dependencies": "The frozen identity uses addition, subtraction and products in Mathlib PowerSeries ℤ. The pinned result obtains it from the avoidance-count recurrence via cubic_of_recurrence.",
+      "hypotheses": "The left-hand side is evaluated at the actual series of avoidance counts. This conjunct introduces no additional premise on n or F.",
+      "nonvacuity": "Using the counted terms 1, 1, 2 at degrees zero through two, substitution makes all three corresponding coefficients vanish. The theorem treats every degree.",
+      "quantifiers": "The first conjunct is a formal identity for the series assembled from the counts at all natural sizes.",
+      "scope_and_credit": "Zhou and Yu leave the class enumeration open in v1. TrureTuring supplies this particular cubic as part of the complete enumeration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both degree conditions are explicit. With constant coefficient one, the degree-two cubic condition allows linear coefficient one or two, so fixing degree one selects the branch at issue.",
+      "clause": "normalized-branch-uniqueness",
+      "conclusion": "Every such G equals the avoidance series coefficient by coefficient. The first conjunct and the two counts at the initial sizes give existence in the specified class.",
+      "definitions": "PowerSeries.constantCoeff G and PowerSeries.coeff 1 G are the coefficients of degrees zero and one. The same cubic expression is used for F and G.",
+      "dependencies": "Mathlib supplies power series coefficient operations. The pinned upstream result applies cubic_solution_unique to G and the avoidance series using both normalizations and both cubic equations.",
+      "hypotheses": "A competitor must have constant coefficient one, linear coefficient one, and cubic G equal to zero.",
+      "nonvacuity": "The avoidance series has the two required coefficients from its singleton counts, and the first conjunct establishes its cubic equation.",
+      "quantifiers": "The second conjunct ranges over every integer formal power series G. Each G is subject to the same three premises.",
+      "scope_and_credit": "The normalized branch is the enumeration furnished by TrureTuring. Its universal uniqueness determines all counts for the single pattern Zhou and Yu asked to enumerate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b4d33a9c43ce6cee719d29e82ad62a6b05bd7a67363f1e4a0a0ede73a9621f92",
+  "repository": "lean4human/L4H-20261209-111154-829C-ZhouYuArrow3213Enumeration",
+  "reviewer_operation": "site-review-hMp9ApoNV7jCbSEFP4NxZmpuoPtIkUdI_AR6aQp_Xvk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract on p. 1 first identifies the (32; 1 → 3) enumeration as open, the introduction on p. 4 identifies the same exception, and §7 on p. 17 restates it. The frozen README and Lean use the paper’s entire avoidance class. The definitions cover one-line permutations on [n], increasing selected values, the order of ranks 3 and 2, and the directed edge from rank 1 to rank 3 in the inverse Foata cycles. The empty list extends the enumeration to the constant term and the singleton fixes the linear term. The cubic identity together with uniqueness among normalized integer series determines all coefficients and hence all counts. The cubic equation and branch characterization in the frozen statement come from the pinned TrureTuring theorem. The two further questions in §7 are independent of this enumeration.",
+  "source_digest": "ee97676f6c3946ce6b04ef4fcbe9cf41212eab06cb4255e7fc4aeb18981e364b",
+  "target_id": "proposition"
+}

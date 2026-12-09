@@ -24,6 +24,30 @@
           "value": "由该分支可以确定每个大小的避开类计数，从而完成 Zhou 和 Yu 指出的剩余模式的枚举。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the permutation is the empty list and at n = 1 it is [1]. Neither admits three distinct selected values, so each count is one.",
+        "correspondence": {
+          "conclusion": "The generating series of the avoidance counts satisfies the cubic. Every competing series meeting the three premises equals that series, whose first two coefficients follow from its counts.",
+          "correspondence": "The Lean count uses the [x₃, x₂] sublist and the cycle arrow x₁ → x₃ for the same increasing triple. The two conjuncts encode the cubic identity and uniqueness of its normalized branch.",
+          "definitions": "Section 1 defines [n] and one-line permutations on p. 1, the inverse Foata cycle decomposition on p. 2, and both conditions for arrow containment on p. 3.",
+          "hypotheses": "The counted words are permutations of [n] for every n ≥ 0. For a competing integer series G, the premises are its constant coefficient one, linear coefficient one, and satisfaction of the same cubic.",
+          "reviewer": "site-review-hMp9ApoNV7jCbSEFP4NxZmpuoPtIkUdI_AR6aQp_Xvk",
+          "scope": "This target determines the count at every size for the pattern in §7, paragraph 1. The research program and the separate equivalence in paragraphs 2 and 3 have their own scopes.",
+          "source_statement": "The abstract on p. 1 and §7, first paragraph on p. 17, identify enumeration of (32; 1 → 3) avoiders as the unresolved case. The introduction on p. 4 identifies the same exception."
+        },
+        "dependencies": "The correspondence follows §1, pp. 1–3, and the question in the abstract and §7. The frozen target uses Mathlib, and the proof separately cites the fixed TrureTuring declaration.",
+        "domains": "One-line permutations of the finite set [n] for n in ℕ, selected ranks 1 through 3, and formal power series over the integers.",
+        "evidence": {
+          "audit_sha256": "2bd4ccde8a429fa6c2ecf2dcc85745b5eb5a52f30f90a23f524077e8c828668d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b4d33a9c43ce6cee719d29e82ad62a6b05bd7a67363f1e4a0a0ede73a9621f92"
+        },
+        "nonvacuity": "The increasing word avoids (32; 1 → 3) for every n. The actual series has the required coefficients from the initial counts and satisfies the first conjunct.",
+        "preparer": "site-publication-7d4a5a7dd7d7b6bf01663d550fc18388b5b12b3a",
+        "reviewer": "site-review-hMp9ApoNV7jCbSEFP4NxZmpuoPtIkUdI_AR6aQp_Xvk",
+        "source_sha256": "ee97676f6c3946ce6b04ef4fcbe9cf41212eab06cb4255e7fc4aeb18981e364b",
+        "target_digest": "6c9ea6bdba6966225fdae41fbc100cb3d5f88630ac44c6a51c151c1ed6858c2b"
+      },
       "source": {
         "authors": [
           "Robin D.P. Zhou",
@@ -35,7 +59,7 @@
         "revision": "7d4a5a7dd7d7b6bf01663d550fc18388b5b12b3a",
         "sha256": "ee97676f6c3946ce6b04ef4fcbe9cf41212eab06cb4255e7fc4aeb18981e364b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6c9ea6bdba6966225fdae41fbc100cb3d5f88630ac44c6a51c151c1ed6858c2b"
     }
   }
