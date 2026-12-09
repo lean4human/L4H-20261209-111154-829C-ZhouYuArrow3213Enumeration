@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-111154-829C-ZhouYuArrow3213Enumeration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Enumerate the permutations that avoid the arrow pattern $(32;1\\to3)$. For every integer $n\\ge 0$, let $a_n$ be the number of such permutations of $[n]$, and set $F(x)=\\sum_{n\\ge0}a_nx^n$. Prove that $F$ is the unique formal power series over $\\mathbb Z$ with $F(0)=1$ and $[x]F=1$ satisfying\n$$\n1+(3x-2)F+(1-x)(1-2x)F^2+x^3F^3=0.\n$$",
+          "title": "Enumeration of permutations avoiding the arrow pattern (32; 1 → 3)",
+          "value": "The distinguished branch determines the avoidance count for every size and completes the enumeration of the outstanding pattern identified by Zhou and Yu."
+        },
+        "zh": {
+          "statement": "求避开箭头模式 $(32;1\\to3)$ 的排列个数。对每个整数 $n\\ge 0$，记 $a_n$ 为 $[n]$ 上这类排列的个数，并令 $F(x)=\\sum_{n\\ge0}a_nx^n$。证明 $F$ 是 $\\mathbb Z$ 上满足 $F(0)=1$、$[x]F=1$ 及下列方程的唯一形式幂级数。\n$$\n1+(3x-2)F+(1-x)(1-2x)F^2+x^3F^3=0.\n$$",
+          "title": "避开箭头模式 (32; 1 → 3) 的排列计数",
+          "value": "由该分支可以确定每个大小的避开类计数，从而完成 Zhou 和 Yu 指出的剩余模式的枚举。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robin D.P. Zhou",
+          "Xinyang Yu"
+        ],
+        "locator": "arXiv:2609.29392v1, abstract (p. 1, final sentence) and §7 (p. 17, first paragraph). Definitions in §1 (pp. 1–3).",
+        "path": "README.md",
+        "prior_credit": "Zhou and Yu leave the enumeration open in arXiv:2609.29392v1. The cubic and its branch characterization are due to TrureTuring's formal result ArrowThirtyTwoOneThree.result.",
+        "revision": "7d4a5a7dd7d7b6bf01663d550fc18388b5b12b3a",
+        "sha256": "ee97676f6c3946ce6b04ef4fcbe9cf41212eab06cb4255e7fc4aeb18981e364b"
+      },
+      "state": "preparing",
+      "target_digest": "6c9ea6bdba6966225fdae41fbc100cb3d5f88630ac44c6a51c151c1ed6858c2b"
+    }
+  }
 }
