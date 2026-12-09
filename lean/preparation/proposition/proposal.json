@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 0$, let $a_n$ be the number of such permutations of $[n]$, and set $F(x)=\\sum_{n\\ge0}a_nx^n$.",
+      "id": "permutations-and-count",
+      "lean_fragment": "noncomputable def ZhouYuArrow3213.count (n : ℕ) : ℕ :=\n  ({p : List ℕ | p.Perm (List.range' 1 n) ∧\n    ¬ ZhouYuArrow3213.Contains [3, 2] [(1, 3)] 3 p} : Set (List ℕ)).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the one-line word of a permutation $\\pi$ of $[n]$, cut immediately before each left-to-right maximum and read each block as a cycle, mapping the last entry back to the first. Let $\\widehat{\\pi}=\\theta^{-1}(\\pi)$ be the resulting permutation.",
+      "id": "inverse-foata",
+      "lean_fragment": "def ZhouYuArrow3213.IsLtrMax (p : List ℕ) (i : ℕ) : Prop :=\n  ∀ j < i, p.getD j 0 < p.getD i 0\n\ninstance (p : List ℕ) (i : ℕ) : Decidable (ZhouYuArrow3213.IsLtrMax p i) := by\n  unfold ZhouYuArrow3213.IsLtrMax\n  infer_instance\n\n/-- Cut before each left-to-right maximum and read each block as a cycle. -/\ndef ZhouYuArrow3213.hat (p : List ℕ) (x : ℕ) : ℕ :=\n  let i := p.idxOf x\n  if i + 1 < p.length ∧ ¬ ZhouYuArrow3213.IsLtrMax p (i + 1) then\n    p.getD (i + 1) 0\n  else\n    p.getD (Nat.findGreatest (ZhouYuArrow3213.IsLtrMax p) i) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word $\\pi$ contains $(32;1\\to3)$ if there are values $x_1<x_2<x_3$ in $[n]$ such that $x_3$ precedes $x_2$ in the word and $\\widehat{\\pi}(x_1)=x_3$. The permutation avoids the pattern if no such triple exists.",
+      "id": "arrow-containment",
+      "lean_fragment": "def ZhouYuArrow3213.Contains (ν : List ℕ) (H : List (ℕ × ℕ)) (k : ℕ)\n    (p : List ℕ) : Prop :=\n  ∃ x : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < k → x i < x (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ k → x i ∈ p) ∧\n    (ν.map x).Sublist p ∧\n    ∀ bc ∈ H, ZhouYuArrow3213.hat p (x bc.1) = x bc.2\n\n/-- The number of permutations of `[n]` avoiding `(32; 1 → 3)`. -/\nnoncomputable def ZhouYuArrow3213.count (n : ℕ) : ℕ :=\n  ({p : List ℕ | p.Perm (List.range' 1 n) ∧\n    ¬ ZhouYuArrow3213.Contains [3, 2] [(1, 3)] 3 p} : Set (List ℕ)).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty permutation is allowed for $n=0$. The constant and linear coefficients of $F$ are both $1$ because there is exactly one permutation at each of sizes $0$ and $1$, and neither can contain a triple.",
+      "id": "series-and-initial-coefficients",
+      "lean_fragment": "noncomputable def ZhouYuArrow3213.count (n : ℕ) : ℕ :=\n  ({p : List ℕ | p.Perm (List.range' 1 n) ∧\n    ¬ ZhouYuArrow3213.Contains [3, 2] [(1, 3)] 3 p} : Set (List ℕ)).ncard\n\n/-- The ordinary generating function of the avoidance counts. -/\nnoncomputable def ZhouYuArrow3213.series : PowerSeries ℤ :=\n  PowerSeries.mk fun n => (ZhouYuArrow3213.count n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1+(3x-2)F+(1-x)(1-2x)F^2+x^3F^3=0.",
+      "id": "cubic-equation",
+      "lean_fragment": "noncomputable def ZhouYuArrow3213.cubic (G : PowerSeries ℤ) : PowerSeries ℤ :=\n  let X : PowerSeries ℤ := PowerSeries.X\n  1 + (3 * X - 2) * G + (1 - X) * (1 - 2 * X) * G ^ 2 + X ^ 3 * G ^ 3\n\n/-- The cubic enumeration of the class posed in Zhou and Yu, arXiv:2609.29392v1, §7. -/\ndef wishpool_target_prop : Prop :=\n  ZhouYuArrow3213.cubic ZhouYuArrow3213.series = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $F$ is the unique formal power series over $\\mathbb Z$ with $F(0)=1$ and $[x]F=1$ satisfying",
+      "id": "normalized-branch-uniqueness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ZhouYuArrow3213.cubic ZhouYuArrow3213.series = 0 ∧\n    ∀ G : PowerSeries ℤ, PowerSeries.constantCoeff G = 1 →\n      PowerSeries.coeff 1 G = 1 → ZhouYuArrow3213.cubic G = 0 →\n        G = ZhouYuArrow3213.series",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7d4a5a7dd7d7b6bf01663d550fc18388b5b12b3a",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the enumeration as a cubic equation for the integer generating function together with uniqueness among solutions with constant and linear coefficients one.",
+      "credit": "Robin D.P. Zhou and Xinyang Yu pose the enumeration in arXiv:2609.29392v1. TrureTuring derives the cubic and proves the normalized branch characterization in D5.S3.Combinatorics.ArrowThirtyTwoOneThree.result at commit 535a61d9363636db5c5fc9d172ae6101e76f057a.",
+      "motivation": "The pattern (32; 1 → 3) is the remaining avoidance class singled out in the abstract and §7. An ordinary generating function specifies the avoidance count for every size.",
+      "statement": "Enumerate the permutations that avoid the arrow pattern $(32;1\\to3)$. For every integer $n\\ge 0$, let $a_n$ be the number of such permutations of $[n]$, and set $F(x)=\\sum_{n\\ge0}a_nx^n$. Prove that $F$ is the unique formal power series over $\\mathbb Z$ with $F(0)=1$ and $[x]F=1$ satisfying\n$$\n1+(3x-2)F+(1-x)(1-2x)F^2+x^3F^3=0.\n$$",
+      "title": "Enumeration of permutations avoiding the arrow pattern (32; 1 → 3)"
+    },
+    "zh": {
+      "contribution": "冻结命题断言该整数生成函数满足给定三次方程，并证明它是常数项与一次项系数均为 1 的唯一形式幂级数解。",
+      "credit": "Robin D.P. Zhou 和 Xinyang Yu 在 arXiv:2609.29392v1 提出该枚举问题。TrureTuring 在提交 535a61d9363636db5c5fc9d172ae6101e76f057a 的 D5.S3.Combinatorics.ArrowThirtyTwoOneThree.result 中推出三次方程并证明指定分支唯一。",
+      "motivation": "论文摘要和第 7 节指出尚待枚举的避开类为 (32; 1 → 3)。普通生成函数给出每个大小的避开类计数。",
+      "statement": "求避开箭头模式 $(32;1\\to3)$ 的排列个数。对每个整数 $n\\ge 0$，记 $a_n$ 为 $[n]$ 上这类排列的个数，并令 $F(x)=\\sum_{n\\ge0}a_nx^n$。证明 $F$ 是 $\\mathbb Z$ 上满足 $F(0)=1$、$[x]F=1$ 及下列方程的唯一形式幂级数。\n$$\n1+(3x-2)F+(1-x)(1-2x)F^2+x^3F^3=0.\n$$",
+      "title": "避开箭头模式 (32; 1 → 3) 的排列计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-111154-829C-ZhouYuArrow3213Enumeration",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the permutation is the empty list and at n = 1 it is [1]. Neither admits three distinct selected values, so each count is one.",
+    "correspondence": {
+      "conclusion": "The generating series of the avoidance counts satisfies the cubic. Every competing series meeting the three premises equals that series, whose first two coefficients follow from its counts.",
+      "correspondence": "The Lean count uses the [x₃, x₂] sublist and the cycle arrow x₁ → x₃ for the same increasing triple. The two conjuncts encode the cubic identity and uniqueness of its normalized branch.",
+      "definitions": "Section 1 defines [n] and one-line permutations on p. 1, the inverse Foata cycle decomposition on p. 2, and both conditions for arrow containment on p. 3.",
+      "hypotheses": "The counted words are permutations of [n] for every n ≥ 0. For a competing integer series G, the premises are its constant coefficient one, linear coefficient one, and satisfaction of the same cubic.",
+      "reviewer": "site-review-hMp9ApoNV7jCbSEFP4NxZmpuoPtIkUdI_AR6aQp_Xvk",
+      "scope": "This target determines the count at every size for the pattern in §7, paragraph 1. The research program and the separate equivalence in paragraphs 2 and 3 have their own scopes.",
+      "source_statement": "The abstract on p. 1 and §7, first paragraph on p. 17, identify enumeration of (32; 1 → 3) avoiders as the unresolved case. The introduction on p. 4 identifies the same exception."
+    },
+    "dependencies": "The correspondence follows §1, pp. 1–3, and the question in the abstract and §7. The frozen target uses Mathlib, and the proof separately cites the fixed TrureTuring declaration.",
+    "domains": "One-line permutations of the finite set [n] for n in ℕ, selected ranks 1 through 3, and formal power series over the integers.",
+    "nonvacuity": "The increasing word avoids (32; 1 → 3) for every n. The actual series has the required coefficients from the initial counts and satisfies the first conjunct.",
+    "preparer": "site-publication-7d4a5a7dd7d7b6bf01663d550fc18388b5b12b3a",
+    "reviewer": "site-review-hMp9ApoNV7jCbSEFP4NxZmpuoPtIkUdI_AR6aQp_Xvk",
+    "source_sha256": "ee97676f6c3946ce6b04ef4fcbe9cf41212eab06cb4255e7fc4aeb18981e364b",
+    "target_digest": "6c9ea6bdba6966225fdae41fbc100cb3d5f88630ac44c6a51c151c1ed6858c2b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robin D.P. Zhou",
+      "Xinyang Yu"
+    ],
+    "locator": "arXiv:2609.29392v1, abstract (p. 1, final sentence) and §7 (p. 17, first paragraph). Definitions in §1 (pp. 1–3).",
+    "path": "README.md",
+    "prior_credit": "Zhou and Yu leave the enumeration open in arXiv:2609.29392v1. The cubic and its branch characterization are due to TrureTuring's formal result ArrowThirtyTwoOneThree.result.",
+    "revision": "7d4a5a7dd7d7b6bf01663d550fc18388b5b12b3a",
+    "sha256": "ee97676f6c3946ce6b04ef4fcbe9cf41212eab06cb4255e7fc4aeb18981e364b"
+  },
+  "source_digest": "ee97676f6c3946ce6b04ef4fcbe9cf41212eab06cb4255e7fc4aeb18981e364b",
+  "sources": {
+    "README.md": {
+      "sha256": "ee97676f6c3946ce6b04ef4fcbe9cf41212eab06cb4255e7fc4aeb18981e364b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Card\nimport Mathlib.Data.List.Range\nimport Mathlib.Data.List.GetD\nimport Mathlib.RingTheory.PowerSeries.Basic\n\n/-- The entry at position `i` exceeds every earlier entry. -/\ndef ZhouYuArrow3213.IsLtrMax (p : List ℕ) (i : ℕ) : Prop :=\n  ∀ j < i, p.getD j 0 < p.getD i 0\n\ninstance (p : List ℕ) (i : ℕ) : Decidable (ZhouYuArrow3213.IsLtrMax p i) := by\n  unfold ZhouYuArrow3213.IsLtrMax\n  infer_instance\n\n/-- Cut before each left-to-right maximum and read each block as a cycle. -/\ndef ZhouYuArrow3213.hat (p : List ℕ) (x : ℕ) : ℕ :=\n  let i := p.idxOf x\n  if i + 1 < p.length ∧ ¬ ZhouYuArrow3213.IsLtrMax p (i + 1) then\n    p.getD (i + 1) 0\n  else\n    p.getD (Nat.findGreatest (ZhouYuArrow3213.IsLtrMax p) i) 0\n\n/-- Select `k` increasing values in `p`, with subsequence `ν` and inverse Foata arrows `H`. -/\ndef ZhouYuArrow3213.Contains (ν : List ℕ) (H : List (ℕ × ℕ)) (k : ℕ)\n    (p : List ℕ) : Prop :=\n  ∃ x : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < k → x i < x (i + 1)) ∧\n    (∀ i, 1 ≤ i → i ≤ k → x i ∈ p) ∧\n    (ν.map x).Sublist p ∧\n    ∀ bc ∈ H, ZhouYuArrow3213.hat p (x bc.1) = x bc.2\n\n/-- The number of permutations of `[n]` avoiding `(32; 1 → 3)`. -/\nnoncomputable def ZhouYuArrow3213.count (n : ℕ) : ℕ :=\n  ({p : List ℕ | p.Perm (List.range' 1 n) ∧\n    ¬ ZhouYuArrow3213.Contains [3, 2] [(1, 3)] 3 p} : Set (List ℕ)).ncard\n\n/-- The ordinary generating function of the avoidance counts. -/\nnoncomputable def ZhouYuArrow3213.series : PowerSeries ℤ :=\n  PowerSeries.mk fun n => (ZhouYuArrow3213.count n : ℤ)\n\nnoncomputable def ZhouYuArrow3213.cubic (G : PowerSeries ℤ) : PowerSeries ℤ :=\n  let X : PowerSeries ℤ := PowerSeries.X\n  1 + (3 * X - 2) * G + (1 - X) * (1 - 2 * X) * G ^ 2 + X ^ 3 * G ^ 3\n\n/-- The cubic enumeration of the class posed in Zhou and Yu, arXiv:2609.29392v1, §7. -/\ndef wishpool_target_prop : Prop :=\n  ZhouYuArrow3213.cubic ZhouYuArrow3213.series = 0 ∧\n    ∀ G : PowerSeries ℤ, PowerSeries.constantCoeff G = 1 →\n      PowerSeries.coeff 1 G = 1 → ZhouYuArrow3213.cubic G = 0 →\n        G = ZhouYuArrow3213.series\n",
+    "state": "preparing",
+    "target_digest": "6c9ea6bdba6966225fdae41fbc100cb3d5f88630ac44c6a51c151c1ed6858c2b"
+  },
+  "target_id": "proposition"
+}
